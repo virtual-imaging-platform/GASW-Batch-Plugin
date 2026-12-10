@@ -74,11 +74,12 @@ final public class BatchMonitor extends GaswMonitor {
     }
 
     @Override
-    public synchronized void add(final String jobID, final String symbolicName, final String fileName, final String parameters) throws GaswException {
-        final Job job = new Job(jobID, GaswConfiguration.getInstance().getSimulationID(),
-                GaswStatus.QUEUED, symbolicName, fileName, parameters,
-                Constants.EXECUTOR_NAME);
-
+    public synchronized void add(final String jobID, final String symbolicName, final String fileName,
+            final String parameters, final String invocationString, final String applicationName,
+            final String uploadURI, final String resource, final Integer invocationID) throws GaswException {
+        Job job = Job.build(jobID, GaswConfiguration.getInstance().getSimulationID(), GaswStatus.QUEUED,
+                symbolicName, fileName, parameters, Constants.EXECUTOR_NAME, resource, invocationID,
+                invocationString, applicationName, uploadURI);
         job.setQueued(new Date());
         add(job);
         log.info("Adding job: {}", jobID);
@@ -98,7 +99,7 @@ final public class BatchMonitor extends GaswMonitor {
 
         // kill jobs that are still running (context of soft-kill)
         try {
-            for (Job job : jobDAO.getActiveJobs()) {
+            for (Job job : jobDAO.getActiveJobsByExecutor(Constants.EXECUTOR_NAME)) {
                 kill(job);
             }
         } catch (DAOException e) {

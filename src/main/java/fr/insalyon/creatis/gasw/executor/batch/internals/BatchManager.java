@@ -40,14 +40,14 @@ public class BatchManager {
         this.workingDir = config.getCredentials().getWorkingDir() + workflowId + "/";
     }
 
-    public void init() {
+    public void init() throws GaswException {
         try {
             checkRemoteDirs();
             checkLocalOutputsDir();
-
             initialized = true;
-        } catch (GaswException e) {
-            log.error("Failed to init the batch manager !", e);
+        } catch (GaswException ex) {
+            // Throwing the exception to avoid permanent hanging and allow executor error propagation
+            throw new GaswException("Failed to initialize the batch manager", ex);
         }
     }
 

@@ -57,11 +57,6 @@ public class BatchExecutor implements ExecutorPlugin {
     }
 
     @Override
-    public GaswInput getGaswInput() {
-        return submitter.getGaswInput();
-    }
-
-    @Override
     public void terminate(boolean force) throws GaswException {
         if ( ! loaded) {
             return;

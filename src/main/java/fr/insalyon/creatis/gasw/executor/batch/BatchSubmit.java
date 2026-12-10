@@ -25,7 +25,10 @@ public class BatchSubmit extends GaswSubmit {
         final String jobID = scriptName.substring(0, scriptName.lastIndexOf("."));
         final String params = gaswInput.getParameters().stream().collect(Collectors.joining(" "));
 
-        monitor.add(jobID, gaswInput.getExecutableName(), jobID, params);
+        monitor.add(jobID, gaswInput.getExecutableName(), jobID, params,
+                gaswInput.getInvocationString(), gaswInput.getApplicationName(),
+                gaswInput.getUploadURI() != null ? gaswInput.getUploadURI().toString() : null,
+                gaswInput.getResource(), gaswInput.getInvocationID());
         manager.submitJob(jobID, scriptName);
 
         if ( ! monitor.isAlive()) {
